@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Studio accounts: email addresses and password hashes. Never publish these.
+data/users.json
+data/users.json.tmp
+data/owner.json
+data/owner.json.old
+
+# Site content: the catalog and the films themselves belong to each install,
+# not to the source. Keep the folders, not what's in them.
+data/*
+!data/.gitkeep
+media/*
+!media/.gitkeep
+
+# Editor and OS clutter
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Logs and runtime output
+*.log
+npm-debug.log*
+logs/
+*.pid
+
+# Claude Code's local session files
+.claude/

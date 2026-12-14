@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Studio · NaijaIndie</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar is-solid">
+    <a href="/" class="brand" id="brand">NaijaIndie</a>
+    <nav><a href="/">View site</a></nav>
+  </header>
+  <main class="admin">
+    <h1>Studio</h1>
+    <p class="lede">Upload films and trailers, and see what people watch.</p>
+    <p class="lede" id="videoMode" style="margin-top:-20px;font-size:13px"></p>
+
+    <section class="panel auth" id="login" hidden>
+      <h2 id="authTitle">Sign in</h2>
+      <p class="hint" id="authHint">Studio is only for the site owner.</p>
+      <form id="loginForm" class="fields">
+        <label class="half">Email
+          <input type="email" id="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" autofocus>
+        </label>
+        <label class="half">Password
+          <span class="pw"><input type="password" id="pw" required minlength="8" autocomplete="current-password">
+          <button type="button" class="reveal" data-reveal="pw" aria-label="Show password">Show</button></span>
+        </label>
+        <label class="half" id="confirmRow" hidden>Type the password again
+          <span class="pw"><input type="password" id="pw2" minlength="8" autocomplete="new-password">
+          <button type="button" class="reveal" data-reveal="pw2" aria-label="Show password">Show</button></span>
+        </label>
+        <div class="wide"><button class="btn primary" id="authBtn">Sign in</button></div>
+      </form>
+      <div class="status" id="loginStatus"></div>
+    </section>
+
+    <section class="panel auth" id="locked" hidden>
+      <h2>Studio isn't set up yet</h2>
+      <p class="hint">Open Studio on the computer running NaijaIndie to create the owner account, or set <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> on the server.</p>
+    </section>
+
+    <div id="studio" hidden>
+      <div class="studio-bar">
+        <span class="who" id="who"></span>
+        <button class="btn" id="peopleBtn" type="button" hidden>People</button>
+        <button class="btn" id="changePwBtn" type="button">Change password</button>
+        <button class="btn" id="signOutBtn" type="button">Sign out</button>
+      </div>
+      <section class="panel" id="people" hidden>
+        <h2>People</h2>
+        <p class="hint">Anyone you add here can sign in to Studio with their own email and password. Tick only what you want them to do.</p>
+        <div class="list" id="peopleList"></div>
+        <h3 class="sub-h">Add someone</h3>
+        <form id="addUserForm" class="fields">
+          <label class="half">Their email
+            <input type="email" name="email" required autocomplete="off" inputmode="email" autocapitalize="off" spellcheck="false">
+          </label>
+          <label class="half">First password, 8 or more characters
+            <input type="text" name="password" required minlength="8" autocomplete="off">
+            <small>Send it to them yourself. They can change it once they sign in.</small>
+          </label>
+          <fieldset class="wide perms">
+            <legend>What they may do</legend>
+            <label class="check"><input type="checkbox" name="upload" checked> Upload films and trailers</label>
+            <label class="check"><input type="checkbox" name="edit"> Edit films and remove trailers</label>
+            <label class="check"><input type="checkbox" name="delete"> Delete films</label>
+            <label class="check"><input type="checkbox" name="people"> Manage people</label>
+          </fieldset>
+          <div class="wide"><button class="btn primary">Add person</button></div>
+        </form>
+        <div class="status" id="peopleStatus"></div>
+      </section>
+
+      <section class="panel" id="changePw" hidden>
+        <h2>Change password</h2>
+        <form id="changePwForm" class="fields">
+          <label class="half">Current password <input type="password" name="current" required autocomplete="current-password"></label>
+          <label class="half">New password, 8 or more characters <input type="password" name="next" required minlength="8" autocomplete="new-password"></label>
+          <div class="wide"><button class="btn primary">Save new password</button></div>
+        </form>
+        <div class="status" id="changePwStatus"></div>
+      </section>
+
+      <section class="panel" id="uploadPanel">
+        <h2>Upload a film</h2>
+        <form id="uploadForm" class="fields">
+          <label class="half">Title <input type="text" name="title" required maxlength="200"></label>
+          <label>Year <input type="number" name="year" min="1888" max="2100"></label>
+          <label>Runtime (min) <input type="number" name="runtime" min="1" max="1000"></label>
+          <label class="half">Genres, comma separated <input type="text" name="genres" placeholder="Drama, Documentary"></label>
+          <label class="half">Rating <input type="text" name="rating" placeholder="PG-13" maxlength="10"></label>
+          <label class="wide">Description <textarea name="description" maxlength="2000"></textarea></label>
+          <label class="half">Film (MP4, WebM or MOV) <input type="file" name="video" accept="video/mp4,video/webm,video/quicktime" required></label>
+          <label class="half">Trailer or excerpt, optional <input type="file" name="trailer" accept="video/mp4,video/webm,video/quicktime">
+            <small>Plays silently as the preview on cards and when the film is featured. Without one, a clip from the film plays.</small></label>
+          <label>Poster, 2:3 <input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+          <label>Backdrop, 16:9 <input type="file" name="backdrop" accept="image/jpeg,image/png,image/webp"></label>
+          <div class="wide"><button class="btn primary" id="uploadBtn">Upload film</button></div>
+        </form>
+        <div class="progress" id="progress"><div></div></div>
+        <div class="status" id="uploadStatus"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Your films</h2>
+        <div class="list" id="list"></div>
+        <input type="file" id="trailerPick" accept="video/mp4,video/webm,video/quicktime" hidden>
+      </section>
+    </div>
+  </main>
+  <script src="/admin.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaijaIndie</title>
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Google IMA SDK: plays the video ads. If an ad blocker stops it, films still play. -->
+  <script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js" async></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" id="brand">NaijaIndie</a>
+    <nav>
+      <a href="#/">Home</a>
+      <a href="#/browse">Browse</a>
+      <a href="#/mylist">My List</a>
+    </nav>
+    <form class="search" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="Search films" aria-label="Search films">
+    </form>
+  </header>
+  <main id="view"></main>
+  <footer class="footer">
+    <span id="footName">NaijaIndie</span> · Independent films, free to watch with ads.
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
