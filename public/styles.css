@@ -179,9 +179,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .fields .wide { grid-column: 1 / -1; }
 .fields .half { grid-column: span 2; }
 label { display: grid; gap: 6px; font-size: 0.875rem; color: var(--sub); }
-label.check { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 1rem; }
-label.check input { width: 20px; height: 20px; accent-color: var(--focus); }
-input[type=text], input[type=number], input[type=password], textarea {
+label.check { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 0.9375rem; cursor: pointer; }
+label.check input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--focus); cursor: pointer; }
+input[type=text], input[type=email], input[type=number], input[type=password], textarea {
   width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; outline: none;
   background: var(--surface-2); color: var(--text); font-size: 1.0625rem; caret-color: var(--focus);
 }
@@ -285,6 +285,11 @@ input[type=file]::file-selector-button {
 .pop-genres i { font-style: normal; color: var(--sub); margin: 0 6px; }
 
 /* ---------- Studio sign-in ---------- */
+/* Sign-in is a short form, not the four-column upload grid: stack the fields
+   in one readable column instead of stretching them across the panel. */
+.auth .fields { max-width: 420px; grid-template-columns: minmax(0, 1fr); }
+.auth .fields .half, .auth .fields .wide { grid-column: auto; }
+.auth .fields .btn.primary { width: 100%; }
 .hint { margin: -8px 0 18px; color: var(--sub); font-size: 0.9375rem; }
 .hint code { font-size: 0.875em; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text); }
 .pw { position: relative; display: block; }
@@ -303,9 +308,7 @@ input[type=file]::file-selector-button {
 .sub-h { margin: 24px 0 14px; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
 .panel .list + .sub-h { border-top: 1px solid var(--sep); padding-top: 20px; }
 .perms { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
-.perms legend { float: left; width: 100%; padding: 0 0 8px; color: var(--sub); font-size: 0.8125rem; }
-.check { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--text); cursor: pointer; }
-.check input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--focus); cursor: pointer; }
+.perms legend { grid-column: 1 / -1; padding: 0 0 2px; color: var(--sub); font-size: 0.8125rem; }
 .person { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 14px 0; align-items: start; }
 .person + .person { border-top: 1px solid var(--sep); }
 .person .email { font-weight: 600; word-break: break-all; }
